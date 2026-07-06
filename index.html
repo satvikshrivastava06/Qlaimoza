@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aegis: Autonomous Appeal Swarm</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+
+    <!-- Top Navigation Head -->
+    <header>
+        <div class="brand">
+            <span style="font-size: 2rem;">🛡️</span>
+            <div>
+                <h1>AEGIS</h1>
+                <p style="font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-space); letter-spacing: 1px;">AUTONOMOUS APPEALS SWARM</p>
+            </div>
+        </div>
+        <button id="google-auth-btn" class="btn-auth">
+            <span id="auth-icon">⚙️</span>
+            <span id="auth-label">Link Google Account</span>
+        </button>
+    </header>
+
+    <div class="dashboard-container">
+        <!-- Sidebar Controls -->
+        <aside>
+            <div class="aside-section">
+                <h3>📍 Jurisdiction</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px;">State legislation alters loop routes:</p>
+                <select id="state-select" class="state-selector">
+                    <option value="CA">California (SB 1120)</option>
+                    <option value="TX">Texas (Sec. 4201)</option>
+                    <option value="NY">New York (ERISA + NSA)</option>
+                    <option value="FL">Florida</option>
+                    <option value="IL">Illinois</option>
+                </select>
+            </div>
+
+            <div class="aside-section">
+                <h3>🔋 Swarm Engine</h3>
+                <div class="aside-card" style="font-size:0.85rem;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom: 5px;">
+                        <span>Gemini Reasoning:</span>
+                        <span style="color:#10b981; font-weight:bold;">Active</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; margin-bottom: 5px;">
+                        <span>Local DB Lookup:</span>
+                        <span style="color:#10b981; font-weight:bold;">Synced</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between;">
+                        <span>Pubmed API:</span>
+                        <span style="color:#10b981; font-weight:bold;">Connected</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="aside-section" style="margin-top: auto;">
+                <p style="font-size:0.75rem; color:var(--text-muted); text-align:center;">Aegis Autonomous Swarm v2.6.0<br/>Vercel Serverless Ready</p>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard Viewport -->
+        <main>
+            <!-- Tabs Controls -->
+            <div class="tabs-header">
+                <button class="tab-btn active" onclick="switchTab('single-mode')">📄 Single Case Appeal</button>
+                <button class="tab-btn" onclick="switchTab('batch-mode')">🗂️ Provider Campaign Mode</button>
+            </div>
+
+            <!-- TAB 1: SINGLE CLAIM DENIAL -->
+            <div id="single-mode" class="tab-content active">
+                <div class="split-cols">
+                    <!-- Left column: Upload & Running Swarm -->
+                    <div>
+                        <div class="glass-card">
+                            <h2 style="font-family: var(--font-space); font-size: 1.5rem; margin-bottom: 1rem;">1. Upload Adverse Denial Notice</h2>
+                            <div class="dropzone" id="drop-zone">
+                                <div class="dropzone-icon">📤</div>
+                                <h3 style="margin-bottom: 6px;">Drag & Drop Denial Letter</h3>
+                                <p style="font-size:0.88rem; color:var(--text-muted);">Supports PNG, JPG, or PDF letters</p>
+                                <input type="file" id="file-input" class="file-input" accept=".png,.jpg,.jpeg,.pdf">
+                            </div>
+                            <div id="selected-file-label" style="font-size:0.9rem; color:var(--neon-cyan); font-weight:bold; text-align:center; display:none;"></div>
+                        </div>
+
+                        <!-- Dark Pattern visual board -->
+                        <div id="dark-pattern-container" class="glass-card" style="display: none;">
+                            <h3 style="font-family: var(--font-space); font-size: 1.25rem; color: var(--neon-rose); margin-bottom: 5px;">👁️ Visual Design Audit Complete</h3>
+                            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 15px;">Gemini audited layout visuals for deceptive insurer patterns:</p>
+                            <div id="pattern-report-list"></div>
+                        </div>
+
+                        <!-- Pipeline execution map -->
+                        <div id="pipeline-card" class="glass-card" style="display:none;">
+                            <h3 style="font-family: var(--font-space); font-size: 1.25rem; margin-bottom: 1.5rem;">2. Swarm Execution Progress</h3>
+                            
+                            <div class="pipeline-track">
+                                <div class="pipeline-node" id="node-Intake">
+                                    <div class="node-circle">🔍</div>
+                                    <div class="node-label">Intake</div>
+                                </div>
+                                <div class="pipeline-node" id="node-Detective">
+                                    <div class="node-circle">🕵️</div>
+                                    <div class="node-label">Detective</div>
+                                </div>
+                                <div class="pipeline-node" id="node-Litigator">
+                                    <div class="node-circle">⚖️</div>
+                                    <div class="node-label">Litigator</div>
+                                </div>
+                                <div class="pipeline-node" id="node-Auditor">
+                                    <div class="node-circle">🛡️</div>
+                                    <div class="node-label">Auditor</div>
+                                </div>
+                            </div>
+
+                            <!-- HITL INTERCEPT MODAL/CONTAINER -->
+                            <div id="hitl-panel" class="hitl-container" style="display: none;">
+                                <div class="hitl-header">
+                                    <span>🚨 Loophole Intercepted — Swarm Awaiting Input</span>
+                                </div>
+                                <p id="hitl-question-text" style="font-size:0.95rem; line-height:1.4; color:white;"></p>
+                                
+                                <textarea id="hitl-input-area" class="hitl-textarea" placeholder="Provide requested therapy history, dates, or details here..."></textarea>
+                                
+                                <div class="hitl-actions">
+                                    <button class="btn-voice" onclick="startVoiceRecognition()">
+                                        🎤 Dictate Frustration
+                                    </button>
+                                    <div class="voice-wave" id="voice-animation">
+                                        <div class="voice-bar"></div>
+                                        <div class="voice-bar"></div>
+                                        <div class="voice-bar"></div>
+                                    </div>
+                                    <button class="btn-primary" onclick="submitHITLAnswer()">Resume Swarm →</button>
+                                </div>
+                            </div>
+
+                            <!-- Agent Console log -->
+                            <div class="terminal-window">
+                                <div class="terminal-header">
+                                    <div class="terminal-dot td-red"></div>
+                                    <div class="terminal-dot td-yellow"></div>
+                                    <div class="terminal-dot td-green"></div>
+                                    <span class="terminal-title">Aegis Swarm logs: logs_daemon.sh</span>
+                                </div>
+                                <div class="terminal-body" id="log-terminal">
+                                    [SYSTEM] Ready for file upload stream...
+                                </div>
+                            </div>
+
+                            <button id="run-swarm-btn" class="btn-primary" style="width: 100%; display: none;" onclick="runDetectiveAgentStep()">Resume Swarm Execution</button>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Finalized letters & documents -->
+                    <div>
+                        <div class="glass-card" style="min-height: 500px;">
+                            <h2 style="font-family: var(--font-space); font-size: 1.5rem; margin-bottom: 0.5rem;">3. Finalized Appeal Package</h2>
+                            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px;">Review output package, legal arguments, and medical studies.</p>
+                            
+                            <div id="output-pane-empty" style="text-align: center; padding-top: 100px; color: var(--text-muted);">
+                                <span style="font-size: 4rem; opacity: 0.4;">📄</span>
+                                <p style="margin-top: 10px;">Finalized appeal documents will compile here once the swarm completes the actor-critic check.</p>
+                            </div>
+
+                            <div id="output-pane-ready" style="display:none;">
+                                <div style="margin-bottom:1.5rem;">
+                                    <label style="font-size:0.85rem; font-weight:600; color:var(--neon-cyan);">EMAIL / ENVELOPE SUBJECT:</label>
+                                    <div id="output-subject" style="background:rgba(255,255,255,0.03); border:1px solid var(--border-color); padding:0.5rem; border-radius:6px; font-weight:bold; margin-top:5px; color:white;"></div>
+                                </div>
+                                
+                                <div style="margin-bottom:1.5rem;">
+                                    <label style="font-size:0.85rem; font-weight:600; color:var(--neon-cyan);">APPEAL LETTER BODY:</label>
+                                    <textarea id="output-letter" style="width:100%; height:250px; background:rgba(0,0,0,0.2); border:1px solid var(--border-color); border-radius:8px; color:white; font-family:monospace; padding:10px; resize:vertical; outline:none;" readonly></textarea>
+                                </div>
+
+                                <button id="compile-pdf-btn" class="btn-primary" style="width:100%; margin-bottom:1rem;" onclick="compilePDFDocument()">Compile Print-Ready PDF Package</button>
+                                
+                                <div id="pdf-download-area" style="margin-bottom: 2rem;"></div>
+
+                                <h4 style="font-family:var(--font-space); text-transform:uppercase; font-size:0.85rem; letter-spacing:1px; color:var(--text-muted); margin-bottom: 10px;">📮 Dispatch appeals to Workspace:</h4>
+                                <div class="dispatch-bar">
+                                    <button class="btn-dispatch" onclick="dispatchWorkspace('gmail')">📧 Gmail Draft</button>
+                                    <button class="btn-dispatch" onclick="dispatchWorkspace('drive')">📂 Drive upload</button>
+                                    <button class="btn-dispatch" onclick="dispatchWorkspace('docs')">📝 Google Doc</button>
+                                </div>
+
+                                <div style="margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+                                    <h4 style="font-family:var(--font-space); font-size:1.1rem; margin-bottom:10px; color:var(--neon-rose);">⚖️ State Regulatory Complaint</h4>
+                                    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:15px;">Generate complaint script for violations under state peer review procedures.</p>
+                                    <button class="btn-secondary" onclick="generateStateComplaint()">Generate Commissioner Complaint letter</button>
+                                    <div id="regulatory-complaint-section" style="display:none; margin-top:15px;">
+                                        <textarea id="regulatory-letter-box" style="width:100%; height:180px; background:rgba(0,0,0,0.25); border:1px solid var(--border-color); border-radius:6px; color:white; font-family:monospace; padding:10px;" readonly></textarea>
+                                        <button class="btn-secondary" style="margin-top:10px; width:100%;" onclick="downloadComplaintText()">Download Complaint Letter (.txt)</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: BATCH MODE -->
+            <div id="batch-mode" class="tab-content">
+                <main style="padding:0;">
+                    <div class="glass-card">
+                        <h2 style="font-family: var(--font-space); font-size: 1.5rem; margin-bottom: 0.5rem;">🗂️ Provider Campaign Batch Ingest</h2>
+                        <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:20px;">Upload a ZIP matching a campaign of letters. Aegis auto-completes and bypasses HITL halts by auto-resolving templates using prior-care assertions.</p>
+                        
+                        <div class="dropzone" id="batch-drop-zone" style="border-color: rgba(6, 182, 212, 0.4);">
+                            <div class="dropzone-icon" style="color: var(--neon-cyan);">🗂️</div>
+                            <h3>Drag & Drop Campaign ZIP</h3>
+                            <p style="font-size:0.88rem; color:var(--text-muted);">Extracts and runs up to 100 templates in parallel</p>
+                            <input type="file" id="batch-file-input" class="file-input" accept=".zip">
+                        </div>
+                        <div id="batch-file-label" style="font-size:0.95rem; color:var(--neon-cyan); font-weight:bold; text-align:center; display:none; margin-bottom:15px;"></div>
+                        
+                        <button class="btn-primary" id="run-batch-btn" style="width:100%; display:none;" onclick="executeBatchCampaign()">Start Processing Appeals Campaign</button>
+                    </div>
+
+                    <!-- Batch statistics -->
+                    <div id="batch-results-card" class="glass-card" style="display:none;">
+                        <h3 style="font-family:var(--font-space); font-size:1.3rem; margin-bottom:1.5rem;">📊 Campaign Results</h3>
+                        
+                        <div style="overflow-x:auto;">
+                            <table style="width:100%; border-collapse:collapse; text-align:left; font-size:0.9rem;">
+                                <thead>
+                                    <tr style="border-bottom: 2px solid var(--border-color); color:var(--neon-cyan);">
+                                        <th style="padding:8px;">File Name</th>
+                                        <th style="padding:8px;">Patient Name</th>
+                                        <th style="padding:8px;">Health Plan</th>
+                                        <th style="padding:8px;">Denied service</th>
+                                        <th style="padding:8px; text-align:right;">Quality Score</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="batch-table-body">
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div style="margin-top:2rem; text-align:center;">
+                            <button class="btn-primary" id="download-batch-zip-btn" onclick="downloadBatchZip()">Download Appeals ZIP Package</button>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </main>
+    </div>
+
+    <!-- Script imports -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+[
+    {
+        "id": 1,
+        "name": "ERISA (Employee Retirement Income Security Act)",
+        "scope": "Federal",
+        "plan_type": "Group/Employer-sponsored",
+        "citation": "29 U.S.C. § 1133; 29 C.F.R. § 2560.503-1",
+        "description": "Governs employer-sponsored group health plans. Requires plans to offer an appeal process that is full and fair. Citing ERISA forces insurers to release the complete clinical review records and guidelines used in making the denial within 30 days of request.",
+        "boilerplate_argument": "Pursuant to ERISA (29 C.F.R. § 2560.503-1), the claimant is entitled to, and hereby demands, free of charge, reasonable access to, and copies of, all documents, records, and other information relevant to the claim for benefits, specifically the internal clinical guidelines, algorithmic data, and notes of any reviewers."
+    },
+    {
+        "id": 2,
+        "name": "California Senate Bill 1120 (SB 1120)",
+        "scope": "California",
+        "plan_type": "All state-regulated health plans",
+        "citation": "Cal. Health & Safety Code § 1367.012",
+        "description": "Bans health plans from using artificial intelligence or algorithmic tools as the sole basis for denying claims. Any denial of medical necessity must be reviewed and signed off by a licensed human physician of equivalent clinical standing who actually conducts a clinical review.",
+        "boilerplate_argument": "Under California Health & Safety Code § 1367.012 (SB 1120), health care service plans are prohibited from using an artificial intelligence decision-making tool to deny, delay, or modify health care services. Any adverse decision based on medical necessity must be made by a licensed physician with clinical expertise. We demand proof of individualized clinical peer review, including the reviewer's credentials and precise review timestamps."
+    },
+    {
+        "id": 3,
+        "name": "Mental Health Parity and Addiction Equity Act (MHPAEA)",
+        "scope": "Federal",
+        "plan_type": "All plans offering mental health coverage",
+        "citation": "29 C.F.R. § 2590.712",
+        "description": "Requires equity between medical/surgical benefits and mental health/substance use disorder benefits. Financial requirements and quantitative/non-quantitative treatment limitations (NQTLs) for mental health must not be more restrictive than those for physical health.",
+        "boilerplate_argument": "This denial of individual psychotherapy (CPT 90837) under policy limitations violates the Mental Health Parity and Addiction Equity Act (MHPAEA) and 29 C.F.R. § 2590.712. Auditing and restricting mental health services at a higher rate or with stricter authorization requirements than comparable physical medicine visits is a direct violation of federal parity guidelines. We demand that you provide the comparative analysis used to justify this quantitative constraint."
+    },
+    {
+        "id": 4,
+        "name": "No Surprises Act / Emergency Medical Treatment",
+        "scope": "Federal",
+        "plan_type": "All emergency coverages",
+        "citation": "42 U.S.C. § 300gg-111",
+        "description": "Protects patients from surprise medical bills for emergency services. Emergency service coverage cannot require prior authorization and cannot be denied or rated out-of-network based on retrospective discharge diagnosis if a prudent layperson presented with symptoms of an emergency.",
+        "boilerplate_argument": "Under the federal No Surprises Act (42 U.S.C. § 300gg-111), emergency services must be covered without prior authorization and regardless of whether the provider is in-network, based on the Prudent Layperson Standard. Denying coverage for an emergency department visit retrospectively based on a post-evaluation discharge diagnosis is a violation of federal law. The claimant presented with emergency symptoms (e.g., severe acute pain) representing a prudent layperson emergency."
+    }
+]

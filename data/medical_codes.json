@@ -1,0 +1,68 @@
+[
+    {
+        "code": "70553",
+        "type": "CPT",
+        "description": "Magnetic resonance (eg, proton) imaging, brain (including brain stem); without contrast material, followed by contrast material(s) and sequence(s)",
+        "category": "Radiology"
+    },
+    {
+        "code": "90837",
+        "type": "CPT",
+        "description": "Psychotherapy, 60 minutes with patient",
+        "category": "Mental Health"
+    },
+    {
+        "code": "29881",
+        "type": "CPT",
+        "description": "Arthroscopy, knee, surgical; with meniscectomy (medial OR lateral, including meniscal shaving) including debridement/synovectomy",
+        "category": "Surgery"
+    },
+    {
+        "code": "J3490",
+        "type": "CPT",
+        "description": "Unclassified drugs (often used for specialty injectables / Semaglutide)",
+        "category": "Pharmacy"
+    },
+    {
+        "code": "M54.5",
+        "type": "ICD-10",
+        "description": "Low back pain",
+        "category": "Symptoms/Pain"
+    },
+    {
+        "code": "F41.1",
+        "type": "ICD-10",
+        "description": "Generalized anxiety disorder",
+        "category": "Mental Health"
+    },
+    {
+        "code": "F33.1",
+        "type": "ICD-10",
+        "description": "Major depressive disorder, recurrent, moderate",
+        "category": "Mental Health"
+    },
+    {
+        "code": "M25.561",
+        "type": "ICD-10",
+        "description": "Pain in right knee",
+        "category": "Symptoms/Pain"
+    },
+    {
+        "code": "M17.11",
+        "type": "ICD-10",
+        "description": "Unilateral primary osteoarthritis, right knee",
+        "category": "Diseases"
+    },
+    {
+        "code": "E66.9",
+        "type": "ICD-10",
+        "description": "Obesity, unspecified",
+        "category": "Diseases"
+    },
+    {
+        "code": "I10",
+        "type": "ICD-10",
+        "description": "Essential (primary) hypertension",
+        "category": "Diseases"
+    }
+]

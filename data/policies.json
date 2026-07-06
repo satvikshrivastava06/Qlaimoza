@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "insurer": "CareFirst",
+    "policy_name": "MRI of the Brain or Spine",
+    "policy_code": "POL-MRI-001",
+    "criteria": "Coverage for MRI of the brain or spine is approved only after a documented 6-week trial of conservative therapy (e.g., physical therapy, chiropractic treatment, or NSAID regimen) has failed. Exceptions apply only in cases of acute trauma, progressive neurological deficit, or suspected malignant neoplasm.",
+    "appeal_timeline_days": 180,
+    "requires_prior_auth": true
+  },
+  {
+    "id": 2,
+    "insurer": "Aetna",
+    "policy_name": "Outpatient Psychotherapy Limits",
+    "policy_code": "POL-PSY-102",
+    "criteria": "CPT code 90837 (60-minute individual psychotherapy) is covered up to a threshold of 18 sessions per calendar year. Sessions exceeding 18 require documented clinical justification of severe mental illness (SMI) or acute regression. Routine maintenance therapy is not covered.",
+    "appeal_timeline_days": 90,
+    "requires_prior_auth": false
+  },
+  {
+    "id": 3,
+    "insurer": "UnitedHealth",
+    "policy_name": "Knee Arthroscopy and Meniscectomy",
+    "policy_code": "POL-KNEE-204",
+    "criteria": "Knee arthroscopy with meniscectomy (CPT 29881) is considered medically necessary only when: (1) MRI confirms a tear of the meniscus (Grade III or IV), and (2) patient presents with mechanical symptoms (locking, catching), and (3) there is no severe underlying joint space narrowing/osteoarthritis (Kellgren-Lawrence Grade 3 or 4).",
+    "appeal_timeline_days": 180,
+    "requires_prior_auth": true
+  },
+  {
+    "id": 4,
+    "insurer": "Cigna",
+    "policy_name": "GLP-1 Receptor Agonists for Weight Loss",
+    "policy_code": "POL-GLP1-301",
+    "criteria": "Wegovy or Ozempic (CPT/HCPCS code J3490/Semaglutide) is approved for coverage only if: (1) Patient's Body Mass Index (BMI) is >= 30, or >= 27 with at least one weight-related comorbidity (hypertension, type 2 diabetes, dyslipidemia), and (2) Documented trial and failure of metformin for a minimum of 90 days, and (3) Comprehensive lifestyle modification program is active.",
+    "appeal_timeline_days": 180,
+    "requires_prior_auth": true
+  },
+  {
+    "id": 5,
+    "insurer": "Anthem Blue Cross",
+    "policy_name": "Emergency Room Coverages",
+    "policy_code": "POL-ER-005",
+    "criteria": "Emergency department visits are covered if a prudent layperson with average medical knowledge would believe the symptoms were emergency-level (e.g., chest pain, breathing difficulty, acute abdomen). Denials based on discharge diagnosis rather than intake symptoms violate the Prudent Layperson Standard.",
+    "appeal_timeline_days": 180,
+    "requires_prior_auth": false
+  }
+]

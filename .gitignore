@@ -1,0 +1,58 @@
+# === NODE / NEXT.JS BUILD ARTIFACTS ===
+node_modules/
+.next/
+.nuxt/
+dist/
+build/
+*.tsbuildinfo
+
+# === SECRETS & CREDENTIALS ===
+.env*
+client_secret_*.json
+*.json
+!vercel.json
+!data/legal_frameworks.json
+!data/medical_codes.json
+!data/policies.json
+
+# === PYTHON ===
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# === IDE ===
+.vscode/
+.idea/
+
+# === UPLOADS & DATABASES ===
+uploads/
+*.db
+*.sqlite3
+
+# === JUNK / ACCIDENTAL FILES ===
+=0.9.0
+nul
+
+# === PERSONAL NOTES & BRAINSTORM DOCS (do not commit) ===
+Final update.txt
+GROQ_FALLBACK_COMPLETE.md
+Google services.txt
+Massive upgrade.txt
+Massive upgrade2.txt
+Massive upgrade3.txt
+PDF_UPLOAD_FIX_FINAL.md
+Summary Qlaimoza.txt
+kaggle capstone.txt
+logic code.txt
+logic code2.txt
+logic code3.txt
+logic code4.txt
+logic code4 upgrade.txt
+logic code5.txt
+logic code6.txt
+
+# === KEEP README ===
+!README.md
