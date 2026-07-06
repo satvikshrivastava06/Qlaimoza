@@ -1,0 +1,11 @@
+{
+    "name": "aegis-root",
+    "version": "1.0.0",
+    "private": true,
+    "scripts": {
+        "dev": "npm --prefix Qlaimoza run dev",
+        "build": "npm --prefix Qlaimoza run build",
+        "start": "npm --prefix Qlaimoza run start",
+        "lint": "npm --prefix Qlaimoza run lint"
+    }
+}
