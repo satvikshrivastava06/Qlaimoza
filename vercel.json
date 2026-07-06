@@ -1,8 +1,4 @@
 {
-    "builds": [
-        {
-            "src": "Qlaimoza/package.json",
-            "use": "@vercel/next"
-        }
-    ]
+    "framework": "nextjs",
+    "rootDirectory": "Qlaimoza"
 }
